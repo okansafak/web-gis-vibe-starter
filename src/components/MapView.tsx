@@ -1,47 +1,98 @@
-// Harita React'in dışında yaşar: useRef ile tutulur, useEffect'te bir kez oluşturulur, temizlikte kaldırılır.
 import { useEffect, useRef } from 'react';
-// MapLibre 6'da varsayılan (default) dışa aktarım yok; ad alanı importu 5 ve 6'da çalışır.
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { registerSupabaseMvt, locationsSource, locationsLayer } from '../lib/supabaseMvt';
 
 registerSupabaseMvt();
 
-const KADIKOY: [number, number] = [29.03, 40.99]; // boylam, enlem
+const KADIKOY: [number, number] = [29.03, 40.99];
 
 type Props = {
-  /** Harita ve veritabanı katmanları yüklenince bir kez çağrılır; diğer bileşenler haritayı buradan alır. */
   onReady?: (map: maplibregl.Map) => void;
+  onSelect?: (id: string | null) => void;
 };
 
-export default function MapView({ onReady }: Props) {
+/** Popup içeriği DOM düğümüyle ve textContent ile yazılır: veriden gelen metin HTML olarak çalışmaz. */
+function popupContent(name: string, category: string): HTMLElement {
+  const box = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = name;
+  const cat = document.createElement('div');
+  cat.className = 'text-xs text-gray-500';
+  cat.textContent = category;
+  box.append(title, cat);
+  return box;
+}
+
+export default function MapView({ onReady, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  // Prop'lar değişince harita yeniden kurulmasın diye son fonksiyonlar ref'te tutulur.
   const onReadyRef = useRef(onReady);
+  const onSelectRef = useRef(onSelect);
   onReadyRef.current = onReady;
+  onSelectRef.current = onSelect;
 
   useEffect(() => {
     if (!container.current) return;
     const map = new maplibregl.Map({
       container: container.current,
-      style: 'https://tiles.openfreemap.org/styles/liberty', // anahtarsız, OSM atıflı
+      style: 'https://tiles.openfreemap.org/styles/liberty',
       center: KADIKOY,
       zoom: 13,
     });
     map.addControl(new maplibregl.NavigationControl(), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
 
+    const popup = new maplibregl.Popup({ closeButton: true, offset: 10 });
+    let hoveredId: string | number | undefined;
+
+    const setHover = (id: string | number | undefined) => {
+      if (hoveredId !== undefined) {
+        map.setFeatureState({ source: 'locations', sourceLayer: 'locations', id: hoveredId }, { hover: false });
+      }
+      hoveredId = id;
+      if (id !== undefined) {
+        map.setFeatureState({ source: 'locations', sourceLayer: 'locations', id }, { hover: true });
+      }
+    };
+
+    const onMove = (e: maplibregl.MapLayerMouseEvent) => {
+      map.getCanvas().style.cursor = 'pointer';
+      setHover(e.features?.[0]?.id);
+    };
+    const onLeave = () => {
+      map.getCanvas().style.cursor = '';
+      setHover(undefined);
+    };
+    const onClick = (e: maplibregl.MapLayerMouseEvent) => {
+      const f = e.features?.[0];
+      if (!f) return;
+      const p = f.properties as { id: string; name: string; category?: string };
+      const coords = (f.geometry as { coordinates: [number, number] }).coordinates;
+      popup.setLngLat(coords).setDOMContent(popupContent(p.name, p.category ?? 'kategori yok')).addTo(map);
+      onSelectRef.current?.(p.id);
+    };
+
     map.on('load', () => {
       map.addSource('locations', locationsSource);
       map.addLayer(locationsLayer);
+      map.on('mousemove', 'locations', onMove);
+      map.on('mouseleave', 'locations', onLeave);
+      map.on('click', 'locations', onClick);
       onReadyRef.current?.(map);
     });
 
     return () => {
-      map.remove(); // temizlik: olmazsa geliştirmede iki harita oluşur
+      // Dinleyiciler açıkça kaldırılır; map.remove() haritayı ve kalanları temizler.
+      map.off('mousemove', 'locations', onMove);
+      map.off('mouseleave', 'locations', onLeave);
+      map.off('click', 'locations', onClick);
+      popup.remove();
+      map.remove();
     };
   }, []);
 
-  // Dış kutu konumu verir; iç kutu haritanındır (maplibre-gl.css kaba position: relative yazar, absolute'u ezer).
+  // maplibre-gl.css .maplibregl-map'e position:relative verir; dıştaki sarmalayıcı tam ekranı tutar.
   return (
     <div className="absolute inset-0">
       <div ref={container} className="h-full w-full" />
