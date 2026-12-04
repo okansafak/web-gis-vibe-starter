@@ -1,0 +1,1190 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"name": "19 Mayıs Parkı",
+"category": "park",
+"description": "OpenStreetMap way/566196528"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.085369,
+40.976182
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "23 Nisan Parkı",
+"category": "park",
+"description": "OpenStreetMap way/375933332"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.083379,
+40.98467
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "23 nisan çocuk parkı",
+"category": "park",
+"description": "OpenStreetMap way/900043245"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.038509,
+40.989092
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "26 Mart Parkı",
+"category": "park",
+"description": "OpenStreetMap way/548230065"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.045833,
+40.982888
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Acıbadem Parkı",
+"category": "park",
+"description": "OpenStreetMap way/421055280"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.036304,
+40.998944
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Afet Eğitim ve Bilinçlendirme Parkı",
+"category": "park",
+"description": "OpenStreetMap way/661010416"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.096991,
+40.975271
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Ahmet Taner Kışlalı Parkı",
+"category": "park",
+"description": "OpenStreetMap way/469996525"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.092369,
+40.971445
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Akasya Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1106087330"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.086709,
+40.978543
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Ali İsmail Korkmaz Parkı",
+"category": "park",
+"description": "OpenStreetMap way/484631957"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.028018,
+40.995968
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Arapgirli Parkı",
+"category": "park",
+"description": "OpenStreetMap way/625337003"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.0871,
+40.984163
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Atıfbey Parkı",
+"category": "park",
+"description": "OpenStreetMap way/248011895"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.043682,
+41.009533
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Barış Manço Parkı",
+"category": "park",
+"description": "OpenStreetMap way/218248423"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.098741,
+40.966491
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Behice Yazgan Parkı",
+"category": "park",
+"description": "OpenStreetMap way/549546815"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.042871,
+40.975205
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Caddebostan Sahil Parkı",
+"category": "park",
+"description": "OpenStreetMap way/235481669"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.079727,
+40.955426
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dalyan Parkı",
+"category": "park",
+"description": "OpenStreetMap way/235392134"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.055335,
+40.96621
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Defne Parkı",
+"category": "park",
+"description": "OpenStreetMap way/545309223"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.082635,
+40.978388
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Defne Parkı",
+"category": "park",
+"description": "OpenStreetMap way/548248477"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.088074,
+40.986115
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Doga Park",
+"category": "park",
+"description": "OpenStreetMap way/468573611"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.084646,
+40.985053
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dostlar Parkı",
+"category": "park",
+"description": "OpenStreetMap way/544512869"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.078609,
+40.98859
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dostluk Parkı",
+"category": "park",
+"description": "OpenStreetMap way/543856912"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.085583,
+40.980695
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dumlupınar Parkı",
+"category": "oyun alanı",
+"description": "OpenStreetMap way/584229728"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.061051,
+40.988092
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Ekin Parkı",
+"category": "park",
+"description": "OpenStreetMap way/376033106"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.090447,
+40.978474
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Erguvan Parkı",
+"category": "park",
+"description": "OpenStreetMap way/548248484"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.087663,
+40.985234
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Eylül Parkı",
+"category": "park",
+"description": "OpenStreetMap way/469996531"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.076874,
+40.989116
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Fatma Şengül Parkı",
+"category": "oyun alanı",
+"description": "OpenStreetMap way/1304041131"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.090265,
+40.968291
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Fenerbahçe Parkı",
+"category": "park",
+"description": "OpenStreetMap way/235392135"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.034551,
+40.967807
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Feneryolu Park",
+"category": "park",
+"description": "OpenStreetMap way/715158295"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.048544,
+40.984612
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Fikirtepe Millet Bahçesi",
+"category": "park",
+"description": "OpenStreetMap way/1463745832"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.059555,
+40.992217
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Füruzan Toprak Parkı",
+"category": "park",
+"description": "OpenStreetMap way/871095221"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.094889,
+40.964387
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Göztepe 60. Yıl Parkı",
+"category": "park",
+"description": "OpenStreetMap way/51814119"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.057992,
+40.969534
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Gül Bahçesi",
+"category": "park",
+"description": "OpenStreetMap way/236790711"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.055952,
+40.968399
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Halk Sokak Parkı",
+"category": "park",
+"description": "OpenStreetMap way/590808457"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.088455,
+40.983627
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Helin Palandöken Parkı",
+"category": "park",
+"description": "OpenStreetMap way/661011279"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.092284,
+40.97392
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Hukukçular Sitesi Parkı",
+"category": "park",
+"description": "OpenStreetMap way/732722742"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.046853,
+41.004211
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Hürriyet Parkı",
+"category": "park",
+"description": "OpenStreetMap way/376033105"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.091806,
+40.976474
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Ilgın Parkı",
+"category": "park",
+"description": "OpenStreetMap way/661010418"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.097936,
+40.973356
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kalamış Parkı",
+"category": "park",
+"description": "OpenStreetMap way/51774213"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.038137,
+40.979889
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kardelen Çocuk Parkı",
+"category": "park",
+"description": "OpenStreetMap way/545572610"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.076709,
+40.978541
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kemal Sunal Parkı",
+"category": "park",
+"description": "OpenStreetMap way/867279628"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.043243,
+40.989925
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Koşuyolu Parkı",
+"category": "park",
+"description": "OpenStreetMap way/248012830"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.040008,
+41.008776
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kurbagalidere Parki",
+"category": "park",
+"description": "OpenStreetMap way/1462853435"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.032422,
+40.981994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kuşluk Parkı",
+"category": "park",
+"description": "OpenStreetMap way/566196526"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.08406,
+40.976434
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kırmızı Park",
+"category": "oyun alanı",
+"description": "OpenStreetMap way/1099918756"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.083525,
+40.960886
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Leylak Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1068285296"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.063563,
+40.984226
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Manolya Parkı",
+"category": "park",
+"description": "OpenStreetMap way/237949327"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.034969,
+41.006089
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Mehmet Ayvalıtaş Parkı",
+"category": "park",
+"description": "OpenStreetMap way/478454051"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.027273,
+40.98451
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Mehtap Bülbül Parkı",
+"category": "park",
+"description": "OpenStreetMap way/873170194"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.03733,
+40.998629
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Menekşe Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1430292141"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.103915,
+40.960614
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Millî Hakimiyet Parkı",
+"category": "park",
+"description": "OpenStreetMap way/237176282"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.080025,
+40.979202
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Mimoza Parkı",
+"category": "park",
+"description": "OpenStreetMap way/967691127"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.037178,
+41.011985
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Moda Bostanı",
+"category": "bahçe",
+"description": "OpenStreetMap way/733562891"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.025408,
+40.983346
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Moda Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1202390879"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.021295,
+40.98096
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Moda Sahil Park",
+"category": "park",
+"description": "OpenStreetMap way/583794968"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.02198,
+40.980844
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Moda Sahil Parkı",
+"category": "park",
+"description": "OpenStreetMap way/66320564"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.028083,
+40.980198
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Moda İnceburun Parkı",
+"category": "park",
+"description": "OpenStreetMap way/743549129"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.019277,
+40.986918
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Muhterem Evcil Parkı",
+"category": "park",
+"description": "OpenStreetMap way/544071046"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.046007,
+40.999656
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Müzeyyen Boylu Parkı",
+"category": "park",
+"description": "OpenStreetMap way/573317323"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.079522,
+40.978698
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Nadirağa Parkı",
+"category": "oyun alanı",
+"description": "OpenStreetMap way/1086007902"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06472,
+40.980716
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Prof. Dr. Kriton Curi Parkı",
+"category": "park",
+"description": "OpenStreetMap way/187765374"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.093756,
+40.976515
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sahrayıcedit Korusu",
+"category": "koru",
+"description": "OpenStreetMap way/544512862"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.079131,
+40.987395
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sahrayıcedit Park",
+"category": "park",
+"description": "OpenStreetMap way/544002410"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.074206,
+40.985092
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Saint Joseph Yaşam Bostanı",
+"category": "bahçe",
+"description": "OpenStreetMap way/1436156464"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.027812,
+40.982121
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Saklı Bahçe Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1346355478"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.040599,
+41.01003
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sanat Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1130748413"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.043667,
+40.987554
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sarı Kanarya Parkı",
+"category": "park",
+"description": "OpenStreetMap way/376037112"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.096999,
+40.976056
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sokullu Parkı",
+"category": "park",
+"description": "OpenStreetMap way/795424107"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.03345,
+40.999876
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Yoğurtçu Parkı",
+"category": "park",
+"description": "OpenStreetMap way/66320567"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.033708,
+40.985294
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Zübeyde Hanım Parkı",
+"category": "park",
+"description": "OpenStreetMap way/187796026"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.090381,
+40.971697
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Çamlık Parkı",
+"category": "park",
+"description": "OpenStreetMap way/156956799"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.051288,
+40.973587
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Çamlık Parkı",
+"category": "park",
+"description": "OpenStreetMap way/590191308"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.067992,
+40.989656
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Çetin Emeç ve Demokrasi Parkı",
+"category": "park",
+"description": "OpenStreetMap way/421073614"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.057181,
+40.977752
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Çınar Parkı",
+"category": "park",
+"description": "OpenStreetMap way/544499206"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.060079,
+40.98492
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Özgecan Aslan Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1094521308"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.059246,
+40.974056
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Özgürlük Parkı",
+"category": "park",
+"description": "OpenStreetMap way/177436492"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.056421,
+40.979274
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Öğretmenler Parkı",
+"category": "park",
+"description": "OpenStreetMap way/707608859"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.030007,
+41.003224
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Üçgen Park",
+"category": "park",
+"description": "OpenStreetMap way/720165179"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.105891,
+40.958647
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Şehir Er Cemal Tüfekçioğlu Parkı",
+"category": "park",
+"description": "OpenStreetMap way/874658299"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.033954,
+41.001302
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Şehit Jandarma Er Çağlar Mengü Parkı",
+"category": "park",
+"description": "OpenStreetMap way/1137797089"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.054219,
+40.991124
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Şeker Parkı",
+"category": "park",
+"description": "OpenStreetMap way/931813893"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.033259,
+41.008335
+]
+}
+}
+]
+}

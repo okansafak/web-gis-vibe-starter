@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Static Assets · Ders 8
+  "name": "benim-web-gis",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Bilinmeyen adresler (ör. /story) uygulamanın ana sayfasına yönlenir; yenilemede 404 olmaz
+    "not_found_handling": "single-page-application"
+  }
+}

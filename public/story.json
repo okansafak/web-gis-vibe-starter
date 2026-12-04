@@ -1,0 +1,28 @@
+{
+  "title": "Kadıköy'de yeşil alanlar ve deprem riski",
+  "steps": [
+    {
+      "id": "giris",
+      "title": "Kadıköy'ün yeşil alanları",
+      "text": "Kadıköy'deki parklar ve korular, olası bir depremde toplanma alanı olarak da kullanılır.",
+      "image": null,
+      "camera": { "center": [29.03, 40.99], "zoom": 13, "pitch": 0, "bearing": 0 },
+      "layers": ["locations"]
+    },
+    {
+      "id": "depremler",
+      "title": "Son bir yılın depremleri",
+      "text": "Marmara'da son bir yılda kaydedilen depremler zaman içinde beliriyor.",
+      "camera": { "center": [28.9, 40.8], "zoom": 8.5, "pitch": 30, "bearing": -10 },
+      "layers": ["events"],
+      "timeRange": ["2025-12-04", "2026-12-04"]
+    },
+    {
+      "id": "moda",
+      "title": "Moda'da yapı dokusu",
+      "text": "Yoğun yapılaşmış Moda'da en yakın yeşil alan kaç metre uzakta?",
+      "camera": { "center": [29.027, 40.981], "zoom": 16, "pitch": 60, "bearing": 30 },
+      "layers": ["locations", "buildings-3d"]
+    }
+  ]
+}
