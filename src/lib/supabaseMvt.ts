@@ -112,3 +112,22 @@ export const eventsLayer: maplibregl.CircleLayerSpecification = {
     'circle-stroke-width': 0.5,
   },
 };
+
+// Ders 5 · Adım 4: ısı haritası, büyüklüğe göre ağırlıklı (MVT'de sayı tuzağına karşı to-number)
+export const eventsHeatLayer: maplibregl.HeatmapLayerSpecification = {
+  id: 'events-heat',
+  type: 'heatmap',
+  source: 'events',
+  'source-layer': 'events',
+  layout: { visibility: 'none' },
+  paint: {
+    'heatmap-weight': ['interpolate', ['linear'], ['to-number', ['get', 'magnitude']], 2.5, 0.1, 6.5, 1],
+    'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 12, 2],
+    'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 12, 12, 30],
+    'heatmap-opacity': 0.8,
+    'heatmap-color': [
+      'interpolate', ['linear'], ['heatmap-density'],
+      0, 'rgba(255,255,178,0)', 0.2, '#FED976', 0.4, '#FEB24C', 0.6, '#FD8D3C', 0.8, '#F03B20', 1, '#BD0026',
+    ],
+  },
+};

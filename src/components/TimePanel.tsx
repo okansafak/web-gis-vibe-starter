@@ -1,4 +1,4 @@
-// Ders 5 · Adım 2–3: tarih aralığı, kaydırıcı ve Play/Pause.
+// Ders 5 · Adım 2–4: tarih aralığı, kaydırıcı, Play/Pause ve ısı haritası.
 // Filtre haritada (setFilter) uygulanır; yeni karo isteği yapılmaz.
 // Animasyonda geçerli zaman useRef'te durur; her karede React state'i değil yalnızca harita filtresi güncellenir.
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -8,7 +8,7 @@ import { trDayStart, trDayEnd, toTrYmd, formatTr, DAY_MS } from '../lib/time';
 
 type Props = { map: Map | null };
 
-const LAYERS = ['events'];
+const LAYERS = ['events', 'events-heat']; // aynı zaman filtresi ikisine de uygulanır
 const WINDOW_MS = 7 * DAY_MS; // animasyonda son 7 gün
 const SPEEDS = [
   { label: '1 gün/sn', ms: DAY_MS },
@@ -28,6 +28,8 @@ export default function TimePanel({ map }: Props) {
   const [animActive, setAnimActive] = useState(false); // false: aralığın tamamı görünür
   const [speed, setSpeed] = useState(SPEEDS[1].ms);
   const [slider, setSlider] = useState(0);
+  const [heat, setHeat] = useState(false);
+  const [cumulative, setCumulative] = useState(false); // Birikimli: başlangıç sabit, yalnızca bitiş ilerler
   const current = useRef(0);
 
   const startMs = start ? trDayStart(start) : 0;
@@ -37,7 +39,18 @@ export default function TimePanel({ map }: Props) {
     if (!map) return;
     for (const id of LAYERS) if (map.getLayer(id)) map.setFilter(id, timeFilter(from, to));
   }, [map]);
-  const applyWindow = useCallback((t: number) => applyFilter(t - WINDOW_MS, t), [applyFilter]);
+  const applyWindow = useCallback(
+    (t: number) => applyFilter(cumulative ? startMs : t - WINDOW_MS, t),
+    [applyFilter, cumulative, startMs],
+  );
+
+  useEffect(() => {
+    if (!map || !map.getLayer('events-heat')) return;
+    map.setLayoutProperty('events-heat', 'visibility', heat ? 'visible' : 'none');
+  }, [map, heat]);
+
+  // Birikimli seçeneği değişince duraklatılmış görünüm de hemen güncellensin
+  useEffect(() => { if (animActive && !playing) applyWindow(current.current); }, [applyWindow, animActive, playing]);
 
   // Verinin ilk ve son günü: tarih seçicinin sınırları ve varsayılan aralık
   useEffect(() => {
@@ -126,7 +139,7 @@ export default function TimePanel({ map }: Props) {
         className="mt-3 w-full"
       />
       <p className="text-center text-xs text-gray-700">
-        {animActive ? <>{formatTr(slider - WINDOW_MS)} – <strong>{formatTr(slider)}</strong> <span className="text-gray-400">(son 7 gün)</span></> : 'Aralığın tamamı gösteriliyor'}
+        {animActive ? <>{formatTr(cumulative ? startMs : slider - WINDOW_MS)} – <strong>{formatTr(slider)}</strong> <span className="text-gray-400">({cumulative ? 'birikimli' : 'son 7 gün'})</span></> : 'Aralığın tamamı gösteriliyor'}
       </p>
 
       <div className="mt-2 flex items-center gap-2">
@@ -143,7 +156,11 @@ export default function TimePanel({ map }: Props) {
         </select>
         <button onClick={reset} disabled={!animActive} className="ml-auto text-xs text-gray-500 hover:text-gray-800 disabled:opacity-40">Sıfırla</button>
       </div>
-      <p className="mt-2 text-[11px] text-gray-400">Tarihler Türkiye saatiyle (UTC+3).</p>
+      <div className="mt-2 flex gap-4 text-xs text-gray-700">
+        <label className="flex items-center gap-1"><input type="checkbox" checked={heat} onChange={(e) => setHeat(e.target.checked)} disabled={!map} /> Isı haritası</label>
+        <label className="flex items-center gap-1"><input type="checkbox" checked={cumulative} onChange={(e) => setCumulative(e.target.checked)} /> Birikimli</label>
+      </div>
+      <p className="mt-2 text-[11px] text-gray-400">Tarihler Türkiye saatiyle (UTC+3). Isı büyüklüğe göre ağırlıklı.</p>
     </aside>
   );
 }
