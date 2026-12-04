@@ -5,6 +5,7 @@ import SearchBar from './components/SearchBar';
 import LayerPanel from './components/LayerPanel';
 import DetailPanel from './components/DetailPanel';
 import StatsPanel from './components/StatsPanel';
+import TimePanel from './components/TimePanel';
 import AnalysisPanel from './components/AnalysisPanel';
 import AttributeTable, { type TableRow } from './components/AttributeTable';
 import { useLocationIndex, filterIds } from './lib/useLocationIndex';
@@ -58,6 +59,7 @@ export default function App() {
       <div className="pointer-events-none absolute bottom-10 left-3 top-16 hidden flex-col gap-3 overflow-y-auto md:flex">
         <LayerPanel map={map} categories={categories} hidden={hidden} onToggleCategory={toggleCategory} />
         <StatsPanel minMag={minMag} onMinMagChange={setMinMag} />
+        <TimePanel map={map} />
       </div>
       <div className="pointer-events-none absolute right-14 top-16 hidden flex-col gap-3 md:flex">
         <DetailPanel selectedId={selectedId} onClose={() => setSelectedId(null)} />
