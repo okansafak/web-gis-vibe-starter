@@ -1,6 +1,7 @@
-// Ders 4 · Adım 1: KPI kartları. Sayılar veritabanında hesaplanır (event_stats), tarayıcıda satır sayılmaz.
+// Ders 4 · Adım 1–2: KPI kartları ve aylık grafik; ikisi de aynı minMag'i kullanır. Sayılar veritabanında hesaplanır (event_stats), tarayıcıda satır sayılmaz.
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
+import MonthlyChart from './MonthlyChart';
 
 type Stats = { toplam: number; en_buyuk: number | null; son_30_gun: number };
 export const MAG_OPTIONS = [2.5, 3, 3.5, 4, 4.5, 5];
@@ -50,6 +51,7 @@ export default function StatsPanel({ minMag, onMinMagChange }: Props) {
         <Kpi label="En büyük" value={stats?.en_buyuk != null ? `M ${Number(stats.en_buyuk).toLocaleString('tr-TR')}` : '—'} unit="büyüklük" />
         <Kpi label="Son 30 gün" value={stats ? stats.son_30_gun.toLocaleString('tr-TR') : '…'} unit="adet" />
       </div>
+      <MonthlyChart minMag={minMag} />
       <p className="mt-3 text-[11px] leading-snug text-gray-400">Kaynak: EMSC (2021–2026, Marmara çevresi)</p>
     </aside>
   );
