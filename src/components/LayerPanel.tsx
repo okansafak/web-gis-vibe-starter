@@ -36,7 +36,10 @@ export default function LayerPanel({ map, categories, hidden, onToggleCategory }
 
   return (
     <aside className="pointer-events-auto w-64 rounded-lg bg-white/95 p-4 shadow-md">
-      <h2 className="mb-3 text-sm font-semibold text-gray-800">Katmanlar</h2>
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-gray-800">Katmanlar</h2>
+        <a href="/story" className="text-[11px] text-sky-700 hover:underline">Hikâye →</a>
+      </div>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} disabled={!map} />
         <span className="inline-block h-3 w-3 rounded-full bg-[#1EBE0A]" /> Yeşil alanlar
