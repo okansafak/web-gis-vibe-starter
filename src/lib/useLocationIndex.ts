@@ -8,7 +8,7 @@ export type IndexRow = { id: string; name: string; category: string | null };
 /** Türkçe kurallarıyla küçük harf: "İ" → "i", "I" → "ı" (toLowerCase bunu yapmaz). */
 export const trLower = (s: string) => s.toLocaleLowerCase('tr-TR');
 
-export function useLocationIndex() {
+export function useLocationIndex(version = 0) {
   const [rows, setRows] = useState<IndexRow[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,7 +20,7 @@ export function useLocationIndex() {
         if (error) setError(error.message);
         else setRows((data ?? []) as IndexRow[]);
       });
-  }, []);
+  }, [version]); // Ders 7: kayıt eklenince/değişince yeniden okunur
 
   const categories = useMemo(
     () => [...new Set(rows.map((r) => r.category ?? 'diğer'))].sort((a, b) => a.localeCompare(b, 'tr')),

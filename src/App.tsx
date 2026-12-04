@@ -8,9 +8,11 @@ import StatsPanel from './components/StatsPanel';
 import TimePanel from './components/TimePanel';
 import AnalysisPanel from './components/AnalysisPanel';
 import AuthPanel from './components/AuthPanel';
+import AddLocation from './components/AddLocation';
 import AttributeTable, { type TableRow } from './components/AttributeTable';
 import { useLocationIndex, filterIds } from './lib/useLocationIndex';
 import { useSession } from './lib/useSession';
+import { refreshLocationTiles } from './lib/refresh';
 
 export default function App() {
   const [map, setMap] = useState<Map | null>(null);
@@ -18,8 +20,15 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [minMag, setMinMag] = useState(2.5);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
-  const { rows, categories } = useLocationIndex();
-  const { user } = useSession();
+  const [dataVersion, setDataVersion] = useState(0); // Ders 7: yazma sonrası liste, tablo ve karolar tazelenir
+  const { rows, categories } = useLocationIndex(dataVersion);
+  const { user, isAdmin } = useSession();
+
+  const onDataChanged = (newSelection?: string | null) => {
+    refreshLocationTiles(map);
+    setDataVersion((v) => v + 1);
+    if (newSelection !== undefined) setSelectedId(newSelection);
+  };
 
   const onSearch = useCallback((q: string) => setQuery(q), []);
   const toggleCategory = (c: string) =>
@@ -64,15 +73,25 @@ export default function App() {
         <StatsPanel minMag={minMag} onMinMagChange={setMinMag} />
         <TimePanel map={map} />
       </div>
-      <div className="pointer-events-none absolute right-14 top-3 flex justify-end">
+      {/* Sağ sütun: giriş her ekranda; detay ve analiz yalnızca geniş ekranda */}
+      <div className="pointer-events-none absolute bottom-10 right-14 top-3 flex flex-col items-end gap-3 overflow-y-auto">
         <AuthPanel user={user} />
-      </div>
-      <div className="pointer-events-none absolute right-14 top-16 hidden flex-col gap-3 md:flex">
-        <DetailPanel selectedId={selectedId} onClose={() => setSelectedId(null)} />
-        <AnalysisPanel map={map} />
+        {/* Giriş yapmamış kullanıcı ekleme düğmesini görmez (K2) */}
+        {user && <AddLocation map={map} categories={categories} onCreated={(id) => onDataChanged(id)} />}
+        <div className="hidden flex-col gap-3 md:flex">
+          <DetailPanel
+            selectedId={selectedId}
+            onClose={() => setSelectedId(null)}
+            user={user}
+            isAdmin={isAdmin}
+            version={dataVersion}
+            onChanged={(deleted) => onDataChanged(deleted ? null : undefined)}
+          />
+          <AnalysisPanel map={map} />
+        </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3 md:left-auto md:right-14 md:w-[min(720px,calc(100%-6rem))]">
-        <AttributeTable visibleIds={visibleIds} selectedId={selectedId} onRowClick={onRowClick} />
+        <AttributeTable visibleIds={visibleIds} selectedId={selectedId} onRowClick={onRowClick} version={dataVersion} />
       </div>
     </div>
   );

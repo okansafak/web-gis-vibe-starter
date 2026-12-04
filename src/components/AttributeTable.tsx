@@ -24,9 +24,10 @@ type Props = {
   visibleIds: string[] | null; // null = filtre yok
   selectedId: string | null;
   onRowClick: (row: TableRow) => void;
+  version?: number; // Ders 7: veri değişince tablo yeniden okunur
 };
 
-export default function AttributeTable({ visibleIds, selectedId, onRowClick }: Props) {
+export default function AttributeTable({ visibleIds, selectedId, onRowClick, version = 0 }: Props) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<TableRow[]>([]);
   const [total, setTotal] = useState(0);
@@ -57,7 +58,7 @@ export default function AttributeTable({ visibleIds, selectedId, onRowClick }: P
       setTotal(count ?? 0);
     });
     return () => { cancelled = true; };
-  }, [open, visibleIds, sort, page]);
+  }, [open, visibleIds, sort, page, version]);
 
   // CSV yalnızca görünen sayfayı değil, filtreye uyan TÜM kayıtları içerir (satır sayısı = "N kayıt").
   const [exporting, setExporting] = useState(false);

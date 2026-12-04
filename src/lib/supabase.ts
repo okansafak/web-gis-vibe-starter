@@ -21,4 +21,5 @@ export type Location = {
   category: string | null;
   description: string | null;
   created_at: string;
+  owner_id?: string | null; // Ders 7
 };
