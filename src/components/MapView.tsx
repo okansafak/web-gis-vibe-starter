@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { addTerrainSources } from '../lib/terrain';
-import { registerSupabaseMvt, locationsSource, locationsLayer, eventsSource, eventsLayer, eventsHeatLayer } from '../lib/supabaseMvt';
+import { registerSupabaseMvt, locationsSource, locationsLayer, eventsSource, eventsLayer, eventsHeatLayer, buildingsSource, buildingsLayer } from '../lib/supabaseMvt';
 
 registerSupabaseMvt();
 
@@ -84,6 +84,10 @@ export default function MapView({ onReady, onSelect, selectedId }: Props) {
       map.addSource('events', eventsSource);
       map.addLayer(eventsHeatLayer); // başta gizli; Zaman panelinden açılır
       map.addLayer(eventsLayer); // depremler yeşil alanların altında
+      map.addSource('buildings', buildingsSource);
+      map.addLayer(buildingsLayer); // Ders 6: zoom 15+ 3D binalar
+      // Altlık stilin kendi gri 3D binaları bizimkilerle üst üste binmesin
+      if (map.getLayer('building-3d')) map.setLayoutProperty('building-3d', 'visibility', 'none');
       map.addSource('locations', locationsSource);
       map.addLayer(locationsLayer);
       map.on('mousemove', 'locations', onMove);

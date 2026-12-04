@@ -131,3 +131,28 @@ export const eventsHeatLayer: maplibregl.HeatmapLayerSpecification = {
     ],
   },
 };
+
+// Ders 6 · Adım 2: Moda binaları (Overture, public/data/moda_buildings.geojson)
+// Yükseklik yoksa kat × 3 m, o da yoksa 6 m varsayılır (veri setinde height çoğunlukla dolu; bkz. data/README.md).
+const BUILDING_HEIGHT: maplibregl.ExpressionSpecification =
+  ['coalesce', ['get', 'height'], ['*', ['get', 'num_floors'], 3], 6];
+
+export const buildingsSource: maplibregl.GeoJSONSourceSpecification = {
+  type: 'geojson',
+  data: '/data/moda_buildings.geojson',
+  attribution: 'Binalar: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>',
+};
+
+export const buildingsLayer: maplibregl.FillExtrusionLayerSpecification = {
+  id: 'buildings-3d',
+  type: 'fill-extrusion',
+  source: 'buildings',
+  minzoom: 15, // yalnızca yakın zoomda
+  paint: {
+    'fill-extrusion-height': BUILDING_HEIGHT,
+    'fill-extrusion-base': 0,
+    // Yükseldikçe koyulaşır: 6 m açık, 30 m+ koyu
+    'fill-extrusion-color': ['interpolate', ['linear'], BUILDING_HEIGHT, 6, '#FDE7C8', 15, '#F2A65A', 30, '#B5462F'],
+    'fill-extrusion-opacity': 0.85,
+  },
+};
