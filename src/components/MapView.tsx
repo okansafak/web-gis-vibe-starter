@@ -3,12 +3,21 @@ import { useEffect, useRef } from 'react';
 // MapLibre 6'da varsayılan (default) dışa aktarım yok; ad alanı importu 5 ve 6'da çalışır.
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { registerSupabaseMvt, locationsSource, locationsLayer } from '../lib/supabaseMvt';
+
+registerSupabaseMvt();
 
 const KADIKOY: [number, number] = [29.03, 40.99]; // boylam, enlem
 
-export default function MapView() {
+type Props = {
+  /** Harita ve veritabanı katmanları yüklenince bir kez çağrılır; diğer bileşenler haritayı buradan alır. */
+  onReady?: (map: maplibregl.Map) => void;
+};
+
+export default function MapView({ onReady }: Props) {
   const container = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   useEffect(() => {
     if (!container.current) return;
@@ -18,13 +27,17 @@ export default function MapView() {
       center: KADIKOY,
       zoom: 13,
     });
-    mapRef.current = map;
     map.addControl(new maplibregl.NavigationControl(), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
 
+    map.on('load', () => {
+      map.addSource('locations', locationsSource);
+      map.addLayer(locationsLayer);
+      onReadyRef.current?.(map);
+    });
+
     return () => {
       map.remove(); // temizlik: olmazsa geliştirmede iki harita oluşur
-      mapRef.current = null;
     };
   }, []);
 

@@ -1,0 +1,83 @@
+// Ders 2 · Supabase MVT fonksiyonlarını MapLibre'ye bağlayan özel protokol
+// Kullanım: tiles: ['supabase-mvt://locations_mvt/{z}/{x}/{y}']
+// Not: PostgREST bytea'yı JSON'da hex metni olarak döndürür; Accept: application/json + hex çözümü kullanılır.
+// MapLibre 6'da varsayılan (default) dışa aktarım yok; ad alanı importu 5 ve 6'da çalışır.
+import * as maplibregl from 'maplibre-gl';
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+/**
+ * PostgREST'in bytea için döndürdüğü "\\x1a2b..." metnini ArrayBuffer'a çevirir.
+ * Veri olmayan karelerde yanıt boş ("\\x") ya da null olabilir: boş karo döner, hata değil.
+ */
+function hexToArrayBuffer(hex: string | null): ArrayBuffer {
+  if (!hex) return new ArrayBuffer(0);
+  const clean = hex.startsWith('\\x') ? hex.slice(2) : hex;
+  if (clean.length === 0) return new ArrayBuffer(0);
+  if (clean.length % 2 !== 0 || !/^[0-9a-f]+$/i.test(clean)) {
+    throw new Error('MVT yanıtı geçerli hex değil');
+  }
+  const bytes = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < bytes.length; i += 1) {
+    bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return bytes.buffer;
+}
+
+/**
+ * @param getAccessToken Giriş yapmış kullanıcının JWT'sini döndürür (Ders 7).
+ *                       Yoksa istek anonim gider ve RLS'in anon kuralları geçerli olur.
+ */
+export function registerSupabaseMvt(getAccessToken?: () => string | undefined) {
+  maplibregl.addProtocol('supabase-mvt', async (params, abortController) => {
+    const m = params.url.match(/^supabase-mvt:\/\/(\w+)\/(\d+)\/(\d+)\/(\d+)/);
+    if (!m) throw new Error(`Geçersiz MVT adresi: ${params.url}`);
+    const [, fn, z, x, y] = m;
+
+    const headers: Record<string, string> = {
+      apikey: ANON_KEY,
+      // ÖNEMLİ: PostgREST, bytea döndüren RPC'de application/octet-stream istemez (406 / PGRST107).
+      // Varsayılan JSON yanıtı "\\x1a2b..." biçiminde hex metnidir; aşağıda ikiliye çeviriyoruz.
+      Accept: 'application/json',
+    };
+    const token = getAccessToken?.();
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}?z=${z}&x=${x}&y=${y}`, {
+      headers,
+      signal: abortController.signal,
+    });
+    if (!res.ok) throw new Error(`MVT isteği başarısız: ${res.status}`);
+    return { data: hexToArrayBuffer(await res.json()) };
+  });
+}
+
+// Kaynak ve katman örneği
+export const locationsSource: maplibregl.VectorSourceSpecification = {
+  type: 'vector',
+  tiles: ['supabase-mvt://locations_mvt/{z}/{x}/{y}'],
+  promoteId: 'id', // uuid ile feature-state için
+  minzoom: 0,
+  maxzoom: 16,
+};
+
+export const locationsLayer: maplibregl.CircleLayerSpecification = {
+  id: 'locations',
+  type: 'circle',
+  source: 'locations',
+  'source-layer': 'locations', // ST_AsMVT(..., 'locations') ile aynı olmalı
+  paint: {
+    'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 9, 6],
+    'circle-color': [
+      'match', ['get', 'category'],
+      'park', '#1EBE0A',
+      'koru', '#157A07',
+      'bahçe', '#7CB342',
+      'oyun alanı', '#29B6F6',
+      /* diğer */ '#F29100',
+    ],
+    'circle-stroke-color': '#FFFCFA',
+    'circle-stroke-width': 1.5,
+  },
+};
