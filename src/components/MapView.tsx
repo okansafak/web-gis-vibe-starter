@@ -31,8 +31,10 @@ export default function MapView({ onReady, onSelect, selectedId }: Props) {
   // Prop'lar değişince harita yeniden kurulmasın diye son fonksiyonlar ref'te tutulur.
   const onReadyRef = useRef(onReady);
   const onSelectRef = useRef(onSelect);
-  onReadyRef.current = onReady;
-  onSelectRef.current = onSelect;
+  useEffect(() => {
+    onReadyRef.current = onReady;
+    onSelectRef.current = onSelect;
+  });
 
   useEffect(() => {
     if (!container.current) return;
