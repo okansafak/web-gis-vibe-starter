@@ -83,7 +83,8 @@ export const locationsLayer: maplibregl.CircleLayerSpecification = {
       ...Object.entries(CATEGORY_COLORS).flat(),
       OTHER_COLOR,
     ] as unknown as maplibregl.ExpressionSpecification,
-    'circle-stroke-color': '#FFFCFA',
-    'circle-stroke-width': 1.5,
+    // Seçili nesne (Ders 3 · Adım 3): turuncu, kalın kenar
+    'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#F59E0B', '#FFFCFA'],
+    'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3.5, 1.5],
   },
 };

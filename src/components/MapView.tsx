@@ -10,6 +10,7 @@ const KADIKOY: [number, number] = [29.03, 40.99];
 type Props = {
   onReady?: (map: maplibregl.Map) => void;
   onSelect?: (id: string | null) => void;
+  selectedId?: string | null;
 };
 
 /** Popup içeriği DOM düğümüyle ve textContent ile yazılır: veriden gelen metin HTML olarak çalışmaz. */
@@ -24,8 +25,9 @@ function popupContent(name: string, category: string): HTMLElement {
   return box;
 }
 
-export default function MapView({ onReady, onSelect }: Props) {
+export default function MapView({ onReady, onSelect, selectedId }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
   // Prop'lar değişince harita yeniden kurulmasın diye son fonksiyonlar ref'te tutulur.
   const onReadyRef = useRef(onReady);
   const onSelectRef = useRef(onSelect);
@@ -79,6 +81,7 @@ export default function MapView({ onReady, onSelect }: Props) {
       map.on('mousemove', 'locations', onMove);
       map.on('mouseleave', 'locations', onLeave);
       map.on('click', 'locations', onClick);
+      mapRef.current = map;
       onReadyRef.current?.(map);
     });
 
@@ -89,8 +92,18 @@ export default function MapView({ onReady, onSelect }: Props) {
       map.off('click', 'locations', onClick);
       popup.remove();
       map.remove();
+      mapRef.current = null;
     };
   }, []);
+
+  // Seçim tek yerde (App) tutulur; harita yalnızca vurguyu günceller. Tablodan gelen seçim de böyle görünür.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !selectedId) return;
+    const target = { source: 'locations', sourceLayer: 'locations', id: selectedId };
+    map.setFeatureState(target, { selected: true });
+    return () => { if (mapRef.current) map.setFeatureState(target, { selected: false }); };
+  }, [selectedId]);
 
   // maplibre-gl.css .maplibregl-map'e position:relative verir; dıştaki sarmalayıcı tam ekranı tutar.
   return (

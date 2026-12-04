@@ -4,6 +4,7 @@ import MapView from './components/MapView';
 import SearchBar from './components/SearchBar';
 import LayerPanel from './components/LayerPanel';
 import DetailPanel from './components/DetailPanel';
+import AttributeTable, { type TableRow } from './components/AttributeTable';
 import { useLocationIndex, filterIds } from './lib/useLocationIndex';
 
 export default function App() {
@@ -36,9 +37,15 @@ export default function App() {
     map.setFilter('locations', parts.length ? (['all', ...parts] as FilterSpecification) : null);
   }, [map, hidden, searchIds]);
 
+  // Tablodan seçim: aynı state güncellenir, harita oraya uçar.
+  const onRowClick = (row: TableRow) => {
+    setSelectedId(row.id);
+    map?.flyTo({ center: row.geom.coordinates, zoom: Math.max(map.getZoom(), 16), essential: true });
+  };
+
   return (
     <div className="relative h-full w-full overflow-hidden">
-      <MapView onReady={setMap} onSelect={setSelectedId} />
+      <MapView onReady={setMap} onSelect={setSelectedId} selectedId={selectedId} />
       {/* Paneller haritanın üstünde durur; dar ekranda yan paneller gizlenir, harita kaybolmaz. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center p-3">
         <div className="w-full max-w-md">
@@ -50,6 +57,9 @@ export default function App() {
       </div>
       <div className="pointer-events-none absolute right-14 top-16 hidden md:block">
         <DetailPanel selectedId={selectedId} onClose={() => setSelectedId(null)} />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3 md:left-auto md:right-14 md:w-[min(720px,calc(100%-6rem))]">
+        <AttributeTable visibleIds={visibleIds} selectedId={selectedId} onRowClick={onRowClick} />
       </div>
     </div>
   );
