@@ -4,6 +4,7 @@ import MapView from './components/MapView';
 import SearchBar from './components/SearchBar';
 import LayerPanel from './components/LayerPanel';
 import DetailPanel from './components/DetailPanel';
+import StatsPanel from './components/StatsPanel';
 import AttributeTable, { type TableRow } from './components/AttributeTable';
 import { useLocationIndex, filterIds } from './lib/useLocationIndex';
 
@@ -11,6 +12,7 @@ export default function App() {
   const [map, setMap] = useState<Map | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [minMag, setMinMag] = useState(2.5);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const { rows, categories } = useLocationIndex();
 
@@ -52,8 +54,9 @@ export default function App() {
           <SearchBar onSearch={onSearch} resultCount={visibleIds ? visibleIds.length : null} />
         </div>
       </div>
-      <div className="pointer-events-none absolute left-3 top-16 hidden md:block">
+      <div className="pointer-events-none absolute bottom-10 left-3 top-16 hidden flex-col gap-3 overflow-y-auto md:flex">
         <LayerPanel map={map} categories={categories} hidden={hidden} onToggleCategory={toggleCategory} />
+        <StatsPanel minMag={minMag} onMinMagChange={setMinMag} />
       </div>
       <div className="pointer-events-none absolute right-14 top-16 hidden md:block">
         <DetailPanel selectedId={selectedId} onClose={() => setSelectedId(null)} />
