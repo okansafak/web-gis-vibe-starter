@@ -1,10 +1,11 @@
-// Ders 4 · Adım 3: buffer analizi. Analiz ayrı GeoJSON kaynaklarında durur; gerçek veriye hiçbir şey yazılmaz.
+// Ders 4 · Adım 3–4: buffer analizi; Turf (tarayıcı) ve PostGIS (veritabanı) sonucu yan yana. Analiz ayrı GeoJSON kaynaklarında durur; gerçek veriye hiçbir şey yazılmaz.
 import { useEffect, useRef, useState } from 'react';
 import type { Map, GeoJSONSource, MapMouseEvent } from 'maplibre-gl';
 import type { FeatureCollection, Point } from 'geojson';
 import { makeBuffer } from '../analysis/buffer';
 import { pointsWithin } from '../analysis/pointsWithin';
 import { loadEvents, type EventProps } from '../analysis/loadEvents';
+import { supabase } from '../lib/supabase';
 
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
 
@@ -27,6 +28,7 @@ export default function AnalysisPanel({ map }: Props) {
   const [picking, setPicking] = useState(false);
   const [center, setCenter] = useState<[number, number] | null>(null);
   const [turfCount, setTurfCount] = useState<number | null>(null);
+  const [pgCount, setPgCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const events = useRef<FeatureCollection<Point, EventProps> | null>(null);
 
@@ -54,6 +56,11 @@ export default function AnalysisPanel({ map }: Props) {
         (map.getSource('analysis-buffer') as GeoJSONSource).setData(area);
         (map.getSource('analysis-hits') as GeoJSONSource).setData(hits);
         setTurfCount(hits.features.length);
+        // Aynı soru veritabanına: ST_DWithin + geography (metre)
+        const { data, error } = await supabase.rpc('events_within', { lon: center[0], lat: center[1], meters });
+        if (cancelled) return;
+        if (error) throw new Error(error.message);
+        setPgCount(Number(data));
         setError(null);
       } catch (e) {
         setError((e as Error).message);
@@ -68,6 +75,7 @@ export default function AnalysisPanel({ map }: Props) {
     (map.getSource('analysis-hits') as GeoJSONSource).setData(EMPTY);
     setCenter(null);
     setTurfCount(null);
+    setPgCount(null);
     setPicking(false);
   };
 
@@ -95,9 +103,24 @@ export default function AnalysisPanel({ map }: Props) {
       </div>
       {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
       {center && turfCount !== null && (
-        <p className="mt-2 text-sm text-gray-800">
-          {meters.toLocaleString('tr-TR')} m içinde <strong>{turfCount}</strong> deprem <span className="text-xs text-gray-500">(Turf, tüm büyüklükler)</span>
-        </p>
+        <div className="mt-3">
+          <p className="mb-1 text-xs text-gray-500">{meters.toLocaleString('tr-TR')} m içindeki depremler (tüm büyüklükler)</p>
+          <div className="grid grid-cols-2 gap-2 text-center">
+            <div className="rounded-md bg-amber-50 p-2">
+              <div className="text-lg font-semibold text-gray-900">{turfCount}</div>
+              <div className="text-[11px] text-gray-500">Turf (tarayıcı)</div>
+            </div>
+            <div className="rounded-md bg-sky-50 p-2">
+              <div className="text-lg font-semibold text-gray-900">{pgCount ?? '…'}</div>
+              <div className="text-[11px] text-gray-500">PostGIS (ST_DWithin)</div>
+            </div>
+          </div>
+          {pgCount !== null && pgCount !== turfCount && (
+            <p className="mt-2 text-[11px] leading-snug text-gray-500">
+              Fark, sınıra çok yakın depremlerden gelir: Turf daireyi 32 kenarlı bir çokgenle yaklaşık çizer, PostGIS gerçek mesafeyi ölçer.
+            </p>
+          )}
+        </div>
       )}
     </aside>
   );
