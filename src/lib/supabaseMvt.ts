@@ -88,3 +88,27 @@ export const locationsLayer: maplibregl.CircleLayerSpecification = {
     'circle-stroke-width': ['case', ['boolean', ['feature-state', 'selected'], false], 3.5, 1.5],
   },
 };
+
+// Ders 5 · Depremler: t (UTC milisaniye) ile tarih filtresi, magnitude (float8) ile boyut ve ağırlık
+export const eventsSource: maplibregl.VectorSourceSpecification = {
+  type: 'vector',
+  tiles: ['supabase-mvt://events_mvt/{z}/{x}/{y}'],
+  promoteId: 'id',
+  minzoom: 0,
+  maxzoom: 14,
+};
+
+export const eventsLayer: maplibregl.CircleLayerSpecification = {
+  id: 'events',
+  type: 'circle',
+  source: 'events',
+  'source-layer': 'events',
+  paint: {
+    // Büyüklük arttıkça daire büyür (M 2,5 → 3 px, M 6,5 → 18 px)
+    'circle-radius': ['interpolate', ['linear'], ['to-number', ['get', 'magnitude']], 2.5, 3, 6.5, 18],
+    'circle-color': '#E2464B',
+    'circle-opacity': 0.7,
+    'circle-stroke-color': '#7F1D1D',
+    'circle-stroke-width': 0.5,
+  },
+};

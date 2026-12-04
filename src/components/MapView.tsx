@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { registerSupabaseMvt, locationsSource, locationsLayer } from '../lib/supabaseMvt';
+import { registerSupabaseMvt, locationsSource, locationsLayer, eventsSource, eventsLayer } from '../lib/supabaseMvt';
 
 registerSupabaseMvt();
 
@@ -76,6 +76,8 @@ export default function MapView({ onReady, onSelect, selectedId }: Props) {
     };
 
     map.on('load', () => {
+      map.addSource('events', eventsSource);
+      map.addLayer(eventsLayer); // depremler yeşil alanların altında
       map.addSource('locations', locationsSource);
       map.addLayer(locationsLayer);
       map.on('mousemove', 'locations', onMove);

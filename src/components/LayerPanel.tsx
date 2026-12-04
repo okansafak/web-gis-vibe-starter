@@ -12,6 +12,7 @@ type Props = {
 export default function LayerPanel({ map, categories, hidden, onToggleCategory }: Props) {
   const [visible, setVisible] = useState(true);
   const [opacity, setOpacity] = useState(1);
+  const [eventsVisible, setEventsVisible] = useState(true);
 
   // React state değişince haritayı ayrı bir effect günceller; harita yeniden kurulmaz.
   useEffect(() => {
@@ -20,6 +21,11 @@ export default function LayerPanel({ map, categories, hidden, onToggleCategory }
     map.setPaintProperty('locations', 'circle-opacity', opacity);
     map.setPaintProperty('locations', 'circle-stroke-opacity', opacity);
   }, [map, visible, opacity]);
+
+  useEffect(() => {
+    if (!map || !map.getLayer('events')) return;
+    map.setLayoutProperty('events', 'visibility', eventsVisible ? 'visible' : 'none');
+  }, [map, eventsVisible]);
 
   return (
     <aside className="pointer-events-auto w-64 rounded-lg bg-white/95 p-4 shadow-md">
@@ -49,7 +55,11 @@ export default function LayerPanel({ map, categories, hidden, onToggleCategory }
           className="mt-1 w-full"
         />
       </label>
-      <p className="mt-3 text-[11px] leading-snug text-gray-400">Kaynak: Supabase (PostGIS) · OpenStreetMap katkıcıları</p>
+      <label className="mt-3 flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={eventsVisible} onChange={(e) => setEventsVisible(e.target.checked)} disabled={!map} />
+        <span className="inline-block h-3 w-3 rounded-full bg-[#E2464B]" /> Depremler
+      </label>
+      <p className="mt-3 text-[11px] leading-snug text-gray-400">Kaynak: Supabase (PostGIS) · OpenStreetMap katkıcıları · EMSC</p>
     </aside>
   );
 }
