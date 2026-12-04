@@ -70,7 +70,7 @@ export default function MapView({ onReady, onSelect, selectedId }: Props) {
       const f = e.features?.[0];
       if (!f) return;
       const p = f.properties as { id: string; name: string; category?: string };
-      const coords = (f.geometry as { coordinates: [number, number] }).coordinates;
+      const coords = (f.geometry as GeoJSON.Point).coordinates as [number, number];
       popup.setLngLat(coords).setDOMContent(popupContent(p.name, p.category ?? 'kategori yok')).addTo(map);
       onSelectRef.current?.(p.id);
     };
