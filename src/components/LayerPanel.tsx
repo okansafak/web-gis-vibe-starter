@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Map } from 'maplibre-gl';
 import { CATEGORY_COLORS, OTHER_COLOR } from '../lib/supabaseMvt';
+import { setTerrainEnabled } from '../lib/terrain';
 
 type Props = {
   map: Map | null;
@@ -13,6 +14,7 @@ export default function LayerPanel({ map, categories, hidden, onToggleCategory }
   const [visible, setVisible] = useState(true);
   const [opacity, setOpacity] = useState(1);
   const [eventsVisible, setEventsVisible] = useState(true);
+  const [terrain, setTerrain] = useState(false);
 
   // React state değişince haritayı ayrı bir effect günceller; harita yeniden kurulmaz.
   useEffect(() => {
@@ -26,6 +28,11 @@ export default function LayerPanel({ map, categories, hidden, onToggleCategory }
     if (!map || !map.getLayer('events')) return;
     map.setLayoutProperty('events', 'visibility', eventsVisible ? 'visible' : 'none');
   }, [map, eventsVisible]);
+
+  const toggleTerrain = (on: boolean) => {
+    setTerrain(on);
+    if (map) setTerrainEnabled(map, on);
+  };
 
   return (
     <aside className="pointer-events-auto w-64 rounded-lg bg-white/95 p-4 shadow-md">
@@ -58,6 +65,10 @@ export default function LayerPanel({ map, categories, hidden, onToggleCategory }
       <label className="mt-3 flex items-center gap-2 text-sm">
         <input type="checkbox" checked={eventsVisible} onChange={(e) => setEventsVisible(e.target.checked)} disabled={!map} />
         <span className="inline-block h-3 w-3 rounded-full bg-[#E2464B]" /> Depremler
+      </label>
+      <label className="mt-3 flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={terrain} onChange={(e) => toggleTerrain(e.target.checked)} disabled={!map} />
+        ⛰️ 3D arazi ve gölgelendirme
       </label>
       <p className="mt-3 text-[11px] leading-snug text-gray-400">Kaynak: Supabase (PostGIS) · OpenStreetMap katkıcıları · EMSC</p>
     </aside>

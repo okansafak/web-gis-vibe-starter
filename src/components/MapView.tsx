@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { addTerrainSources } from '../lib/terrain';
 import { registerSupabaseMvt, locationsSource, locationsLayer, eventsSource, eventsLayer, eventsHeatLayer } from '../lib/supabaseMvt';
 
 registerSupabaseMvt();
@@ -43,6 +44,7 @@ export default function MapView({ onReady, onSelect, selectedId }: Props) {
       style: 'https://tiles.openfreemap.org/styles/liberty',
       center: KADIKOY,
       zoom: 13,
+      maxPitch: 75,
     });
     map.addControl(new maplibregl.NavigationControl(), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
@@ -78,6 +80,7 @@ export default function MapView({ onReady, onSelect, selectedId }: Props) {
     };
 
     map.on('load', () => {
+      addTerrainSources(map); // Ders 6: 3D arazi kaynakları (başta kapalı)
       map.addSource('events', eventsSource);
       map.addLayer(eventsHeatLayer); // başta gizli; Zaman panelinden açılır
       map.addLayer(eventsLayer); // depremler yeşil alanların altında
