@@ -10,6 +10,11 @@ if (!url || !anonKey) {
 
 export const supabase = createClient(url, anonKey);
 
+// Ders 7: MVT istekleri giriş yapmış kullanıcının token'ıyla gitsin (RLS'in authenticated kuralları geçerli olur).
+let accessToken: string | undefined;
+supabase.auth.onAuthStateChange((_event, session) => { accessToken = session?.access_token; });
+export const getAccessToken = () => accessToken;
+
 export type Location = {
   id: string;
   name: string;

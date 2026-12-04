@@ -7,8 +7,10 @@ import DetailPanel from './components/DetailPanel';
 import StatsPanel from './components/StatsPanel';
 import TimePanel from './components/TimePanel';
 import AnalysisPanel from './components/AnalysisPanel';
+import AuthPanel from './components/AuthPanel';
 import AttributeTable, { type TableRow } from './components/AttributeTable';
 import { useLocationIndex, filterIds } from './lib/useLocationIndex';
+import { useSession } from './lib/useSession';
 
 export default function App() {
   const [map, setMap] = useState<Map | null>(null);
@@ -17,6 +19,7 @@ export default function App() {
   const [minMag, setMinMag] = useState(2.5);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const { rows, categories } = useLocationIndex();
+  const { user } = useSession();
 
   const onSearch = useCallback((q: string) => setQuery(q), []);
   const toggleCategory = (c: string) =>
@@ -60,6 +63,9 @@ export default function App() {
         <LayerPanel map={map} categories={categories} hidden={hidden} onToggleCategory={toggleCategory} />
         <StatsPanel minMag={minMag} onMinMagChange={setMinMag} />
         <TimePanel map={map} />
+      </div>
+      <div className="pointer-events-none absolute right-14 top-3 flex justify-end">
+        <AuthPanel user={user} />
       </div>
       <div className="pointer-events-none absolute right-14 top-16 hidden flex-col gap-3 md:flex">
         <DetailPanel selectedId={selectedId} onClose={() => setSelectedId(null)} />

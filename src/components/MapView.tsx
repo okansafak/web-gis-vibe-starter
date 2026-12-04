@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { addTerrainSources } from '../lib/terrain';
+import { getAccessToken } from '../lib/supabase';
 import { registerSupabaseMvt, locationsSource, locationsLayer, eventsSource, eventsLayer, eventsHeatLayer, buildingsSource, buildingsLayer } from '../lib/supabaseMvt';
 
-registerSupabaseMvt();
+registerSupabaseMvt(getAccessToken);
 
 const KADIKOY: [number, number] = [29.03, 40.99];
 
