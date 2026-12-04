@@ -2,6 +2,7 @@
 // Haritadaki filtre (aynı id listesi) tabloya da uygulanır; seçim App'teki tek state'ten okunur.
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
+import { toCsv, downloadCsv } from '../lib/csv';
 
 export type TableRow = {
   id: string;
@@ -58,6 +59,27 @@ export default function AttributeTable({ visibleIds, selectedId, onRowClick }: P
     return () => { cancelled = true; };
   }, [open, visibleIds, sort, page]);
 
+  // CSV yalnızca görünen sayfayı değil, filtreye uyan TÜM kayıtları içerir (satır sayısı = "N kayıt").
+  const [exporting, setExporting] = useState(false);
+  const exportCsv = async () => {
+    setExporting(true);
+    let q = supabase
+      .from('locations')
+      .select('name, category, description, geom')
+      .order(sort.key, { ascending: sort.asc, nullsFirst: false })
+      .order('id');
+    if (visibleIds) q = q.in('id', visibleIds);
+    const { data, error } = await q;
+    setExporting(false);
+    if (error) { setError(error.message); return; }
+    const list = (data ?? []) as Omit<TableRow, 'id'>[];
+    const csv = toCsv(
+      ['ad', 'kategori', 'açıklama', 'boylam', 'enlem'],
+      list.map((r) => [r.name, r.category, r.description, r.geom.coordinates[0], r.geom.coordinates[1]]),
+    );
+    downloadCsv(`yesil-alanlar-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+  };
+
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const toggleSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, asc: !s.asc } : { key, asc: true }));
@@ -73,6 +95,9 @@ export default function AttributeTable({ visibleIds, selectedId, onRowClick }: P
             <button disabled={page === 0} onClick={() => setPage((p) => p - 1)} className="rounded px-2 py-1 hover:bg-gray-100 disabled:opacity-40">‹ Önceki</button>
             <span>Sayfa {page + 1} / {pages}</span>
             <button disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)} className="rounded px-2 py-1 hover:bg-gray-100 disabled:opacity-40">Sonraki ›</button>
+            <button disabled={exporting || total === 0} onClick={exportCsv} className="rounded bg-emerald-600 px-2 py-1 font-medium text-white hover:bg-emerald-700 disabled:opacity-40">
+              {exporting ? 'Hazırlanıyor…' : 'CSV indir'}
+            </button>
           </div>
         )}
       </div>
