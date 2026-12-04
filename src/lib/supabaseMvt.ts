@@ -53,6 +53,15 @@ export function registerSupabaseMvt(getAccessToken?: () => string | undefined) {
   });
 }
 
+// Kategori renkleri: haritada ve katman panelinde aynı tablo kullanılır.
+export const CATEGORY_COLORS: Record<string, string> = {
+  park: '#1EBE0A',
+  koru: '#157A07',
+  bahçe: '#7CB342',
+  'oyun alanı': '#29B6F6',
+};
+export const OTHER_COLOR = '#F29100';
+
 // Kaynak ve katman örneği
 export const locationsSource: maplibregl.VectorSourceSpecification = {
   type: 'vector',
@@ -71,12 +80,9 @@ export const locationsLayer: maplibregl.CircleLayerSpecification = {
     'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 9, 6],
     'circle-color': [
       'match', ['get', 'category'],
-      'park', '#1EBE0A',
-      'koru', '#157A07',
-      'bahçe', '#7CB342',
-      'oyun alanı', '#29B6F6',
-      /* diğer */ '#F29100',
-    ],
+      ...Object.entries(CATEGORY_COLORS).flat(),
+      OTHER_COLOR,
+    ] as unknown as maplibregl.ExpressionSpecification,
     'circle-stroke-color': '#FFFCFA',
     'circle-stroke-width': 1.5,
   },

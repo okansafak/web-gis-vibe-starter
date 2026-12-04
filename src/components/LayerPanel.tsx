@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { Map } from 'maplibre-gl';
+import { CATEGORY_COLORS, OTHER_COLOR } from '../lib/supabaseMvt';
 
-type Props = { map: Map | null };
+type Props = {
+  map: Map | null;
+  categories: string[];
+  hidden: Set<string>;
+  onToggleCategory: (category: string) => void;
+};
 
-export default function LayerPanel({ map }: Props) {
+export default function LayerPanel({ map, categories, hidden, onToggleCategory }: Props) {
   const [visible, setVisible] = useState(true);
   const [opacity, setOpacity] = useState(1);
 
@@ -22,6 +28,18 @@ export default function LayerPanel({ map }: Props) {
         <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} disabled={!map} />
         <span className="inline-block h-3 w-3 rounded-full bg-[#1EBE0A]" /> Yeşil alanlar
       </label>
+
+      <fieldset className="mt-2 space-y-1 border-l border-gray-200 pl-4" disabled={!visible}>
+        <legend className="sr-only">Kategoriler</legend>
+        {categories.map((c) => (
+          <label key={c} className="flex items-center gap-2 text-xs text-gray-700">
+            <input type="checkbox" checked={!hidden.has(c)} onChange={() => onToggleCategory(c)} />
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: CATEGORY_COLORS[c] ?? OTHER_COLOR }} />
+            {c}
+          </label>
+        ))}
+      </fieldset>
+
       <label className="mt-3 block text-xs text-gray-600">
         Opaklık: %{Math.round(opacity * 100)}
         <input
