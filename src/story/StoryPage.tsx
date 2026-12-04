@@ -1,9 +1,13 @@
-// Ders 6 · Adım 3: kaydırmalı hikâye haritası (/story).
+// Ders 6 · Adım 3–4: kaydırmalı hikâye haritası (/story) ve timeRange bölümünde zaman animasyonu.
 // Bölüm ekranın ortasına gelince IntersectionObserver ile algılanır, kamera flyTo ile o bölüme gider.
 import { useEffect, useRef, useState } from 'react';
 import type { Map } from 'maplibre-gl';
 import MapView from '../components/MapView';
 import { STORY_LAYERS, type Story, type StoryStep } from './types';
+import { animateTime, setTimeFilter } from '../lib/timeAnimation';
+import { trDayStart, trDayEnd, DAY_MS } from '../lib/time';
+
+const STORY_SPEED = 7 * DAY_MS; // saniyede 1 hafta: bir yıl ≈ 52 sn
 
 function applyStep(map: Map, step: StoryStep) {
   map.flyTo({ ...step.camera, pitch: step.camera.pitch ?? 0, bearing: step.camera.bearing ?? 0, duration: 2500, essential: true });
@@ -41,6 +45,17 @@ export default function StoryPage() {
 
   useEffect(() => {
     if (map && story?.steps[active]) applyStep(map, story.steps[active]);
+  }, [map, story, active]);
+
+  // timeRange olan bölümde Ders 5'in animasyonu o aralıkta oynar (depremler birikerek belirir).
+  // Bölümden çıkınca ya da sayfadan ayrılınca animasyon durur ve tarih filtresi temizlenir.
+  useEffect(() => {
+    const range = story?.steps[active]?.timeRange;
+    if (!map || !range) return;
+    const from = trDayStart(range[0]);
+    const to = trDayEnd(range[1]);
+    const stop = animateTime({ from, to, speed: STORY_SPEED, onFrame: (t) => setTimeFilter(map, [from, t]) });
+    return () => { stop(); setTimeFilter(map, null); };
   }, [map, story, active]);
 
   return (

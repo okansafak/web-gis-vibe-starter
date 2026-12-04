@@ -1,5 +1,5 @@
 // Ders 3 · Adım 4: Excel'de Türkçe karakterleri bozmadan açılan CSV.
-// - Başta UTF-8 BOM (﻿): Excel dosyanın UTF-8 olduğunu buradan anlar; yoksa ş, ğ, İ bozulur.
+// - Başta UTF-8 BOM (\uFEFF): Excel dosyanın UTF-8 olduğunu buradan anlar; yoksa ş, ğ, İ bozulur.
 // - Ayraç noktalı virgül: Türkçe Windows'ta Excel virgülü ondalık işareti sayar, sütunları ';' ile ayırır.
 // - "sep=;" satırı EKLENMEZ: o satır varken Excel BOM'u yok sayar.
 
@@ -13,7 +13,7 @@ function cell(v: unknown): string {
 }
 
 export function toCsv(headers: string[], rows: unknown[][]): string {
-  return '﻿' + [headers, ...rows].map((r) => r.map(cell).join(SEP)).join('\r\n');
+  return '\uFEFF' + [headers, ...rows].map((r) => r.map(cell).join(SEP)).join('\r\n');
 }
 
 export function downloadCsv(filename: string, csv: string) {

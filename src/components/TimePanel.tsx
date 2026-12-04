@@ -2,13 +2,13 @@
 // Filtre haritada (setFilter) uygulanır; yeni karo isteği yapılmaz.
 // Animasyonda geçerli zaman useRef'te durur; her karede React state'i değil yalnızca harita filtresi güncellenir.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Map, FilterSpecification } from 'maplibre-gl';
+import type { Map } from 'maplibre-gl';
+import { animateTime, setTimeFilter } from '../lib/timeAnimation';
 import { supabase } from '../lib/supabase';
 import { trDayStart, trDayEnd, toTrYmd, formatTr, DAY_MS } from '../lib/time';
 
 type Props = { map: Map | null };
 
-const LAYERS = ['events', 'events-heat']; // aynı zaman filtresi ikisine de uygulanır
 const WINDOW_MS = 7 * DAY_MS; // animasyonda son 7 gün
 const SPEEDS = [
   { label: '1 gün/sn', ms: DAY_MS },
@@ -16,9 +16,6 @@ const SPEEDS = [
   { label: '1 ay/sn', ms: 30 * DAY_MS },
 ];
 const UI_INTERVAL_MS = 100; // kaydırıcı saniyede en fazla 10 kez güncellenir
-
-const timeFilter = (from: number, to: number): FilterSpecification =>
-  ['all', ['>=', ['get', 't'], from], ['<=', ['get', 't'], to]];
 
 export default function TimePanel({ map }: Props) {
   const [bounds, setBounds] = useState<{ min: string; max: string } | null>(null);
@@ -36,8 +33,7 @@ export default function TimePanel({ map }: Props) {
   const endMs = end ? trDayEnd(end) : 0;
 
   const applyFilter = useCallback((from: number, to: number) => {
-    if (!map) return;
-    for (const id of LAYERS) if (map.getLayer(id)) map.setFilter(id, timeFilter(from, to));
+    if (map) setTimeFilter(map, [from, to]); // events ve events-heat aynı filtreyi alır
   }, [map]);
   const applyWindow = useCallback(
     (t: number) => applyFilter(cumulative ? startMs : t - WINDOW_MS, t),
@@ -75,23 +71,22 @@ export default function TimePanel({ map }: Props) {
     setSlider(startMs);
   }, [start, end, startMs, endMs, animActive, applyFilter]);
 
-  // requestAnimationFrame döngüsü: Pause'da ve bileşen kapanınca cancelAnimationFrame
+  // Animasyon: Pause'da ve bileşen kapanınca durdurulur (cancelAnimationFrame, timeAnimation.ts)
   useEffect(() => {
     if (!playing) return;
-    let raf = 0;
-    let last = performance.now();
     let lastUi = 0;
-    const frame = (now: number) => {
-      const dt = now - last;
-      last = now;
-      current.current = Math.min(current.current + (dt / 1000) * speed, endMs);
-      applyWindow(current.current);
-      if (now - lastUi >= UI_INTERVAL_MS) { setSlider(current.current); lastUi = now; }
-      if (current.current >= endMs) { setSlider(endMs); setPlaying(false); return; }
-      raf = requestAnimationFrame(frame);
-    };
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return animateTime({
+      from: current.current,
+      to: endMs,
+      speed,
+      onFrame: (t) => {
+        current.current = t;
+        applyWindow(t);
+        const now = performance.now();
+        if (now - lastUi >= UI_INTERVAL_MS) { setSlider(t); lastUi = now; }
+      },
+      onEnd: () => { setSlider(endMs); setPlaying(false); },
+    });
   }, [playing, speed, endMs, applyWindow]);
 
   const play = () => {
